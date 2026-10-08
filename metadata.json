@@ -1,0 +1,6 @@
+{
+  "name": "Leunkeulé",
+  "description": "Leunkeulé - Marketplace éducative et d'apprentissage au Sénégal. Trouvez un enseignant de confiance ou partagez vos compétences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

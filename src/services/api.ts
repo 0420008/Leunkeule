@@ -1,0 +1,541 @@
+import {
+  User,
+  TeacherProfile,
+  TeachingOffer,
+  LearnerRequest,
+  Category,
+  City,
+  Conversation,
+  Message,
+  Favorite,
+  Review,
+  Report,
+  NotificationItem,
+  FilterOptions,
+  PaymentTransaction,
+  PaymentPlanType,
+  PaymentStatus,
+} from '../types/index.ts';
+
+const PRIMARY_TOKEN_KEY = 'leunkeule_token';
+const LEGACY_TOKEN_KEY = 'talentedu_token';
+
+export const authStorage = {
+  getToken: (): string | null => {
+    try {
+      return localStorage.getItem(PRIMARY_TOKEN_KEY) || localStorage.getItem(LEGACY_TOKEN_KEY);
+    } catch {
+      return null;
+    }
+  },
+  setToken: (token: string) => {
+    try {
+      localStorage.setItem(PRIMARY_TOKEN_KEY, token);
+      localStorage.removeItem(LEGACY_TOKEN_KEY);
+    } catch (e) {
+      console.error('Failed to set auth token in localStorage', e);
+    }
+  },
+  clearToken: () => {
+    try {
+      localStorage.removeItem(PRIMARY_TOKEN_KEY);
+      localStorage.removeItem(LEGACY_TOKEN_KEY);
+    } catch (e) {
+      console.error('Failed to clear auth token from localStorage', e);
+    }
+  },
+};
+
+async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+  const token = authStorage.getToken();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...(options.headers as Record<string, string>),
+  };
+
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+
+  const response = await fetch(endpoint, {
+    ...options,
+    headers,
+  });
+
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    if (response.status === 401 && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('leunkeule:auth-expired'));
+    }
+    throw new Error(data.error || `Erreur serveur (${response.status})`);
+  }
+
+  return data as T;
+}
+
+export const api = {
+  // Auth Lifecycle
+  register: (payload: {
+    firstName: string;
+    lastName: string;
+    email: string;
+    password: string;
+    city: string;
+    district?: string;
+    role: 'teacher' | 'learner' | 'both';
+    phone?: string;
+    avatar?: string;
+  }) =>
+    request<{ token: string; user: User; message: string }>('/api/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  login: (payload: { email: string; password: string }) =>
+    request<{ token: string; user: User; message: string }>('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  logout: () =>
+    request<{ success: boolean; message: string }>('/api/auth/logout', {
+      method: 'POST',
+    }),
+
+  getMe: () =>
+    request<{
+      user: User;
+      teacherProfile: TeacherProfile | null;
+      unreadMessagesCount: number;
+      unreadNotifsCount: number;
+    }>('/api/auth/me'),
+
+  forgotPassword: (email: string) =>
+    request<{ success: boolean; message: string; resetCode?: string }>('/api/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
+
+  resetPassword: (payload: { email: string; code: string; newPassword: string }) =>
+    request<{ success: boolean; message: string }>('/api/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  changePassword: (payload: { currentPassword: string; newPassword: string }) =>
+    request<{ success: boolean; message: string }>('/api/auth/change-password', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  updateProfile: (payload: Partial<User>) =>
+    request<{ user: User; message: string }>('/api/auth/profile', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteAccount: () =>
+    request<{ success: boolean; message: string }>('/api/auth/account', {
+      method: 'DELETE',
+    }),
+
+  // Categories & Cities
+  getCategories: () => request<Category[]>('/api/categories'),
+  getCities: () => request<City[]>('/api/cities'),
+
+  // Teachers
+  getTeachers: (filters: FilterOptions = {}) => {
+    const params = new URLSearchParams();
+    if (filters.search) params.append('search', filters.search);
+    if (filters.category) params.append('category', filters.category);
+    if (filters.subject) params.append('subject', filters.subject);
+    if (filters.level) params.append('level', filters.level);
+    if (filters.city) params.append('city', filters.city);
+    if (filters.mode) params.append('mode', filters.mode);
+    if (filters.maxPrice) params.append('maxPrice', filters.maxPrice.toString());
+    if (filters.minRating) params.append('minRating', filters.minRating.toString());
+    if (filters.language) params.append('language', filters.language);
+    if (filters.sort) params.append('sort', filters.sort);
+
+    return request<(TeacherProfile & { user: User; activeOffers: TeachingOffer[] })[]>(
+      `/api/teachers?${params.toString()}`
+    );
+  },
+
+  getTeacherById: (id: string) =>
+    request<
+      TeacherProfile & {
+        user: User;
+        activeOffers: TeachingOffer[];
+        reviews: Review[];
+      }
+    >(`/api/teachers/${id}`),
+
+  updateTeacherProfile: (payload: Partial<TeacherProfile>) =>
+    request<{ teacherProfile: TeacherProfile; message: string }>('/api/teachers/profile', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteTeacherProfile: () =>
+    request<{ message: string }>('/api/teachers/profile', {
+      method: 'DELETE',
+    }),
+
+  // Teaching Offers
+  getOffers: (filters: FilterOptions & { userId?: string } = {}) => {
+    const params = new URLSearchParams();
+    if (filters.search) params.append('search', filters.search);
+    if (filters.category) params.append('category', filters.category);
+    if (filters.subject) params.append('subject', filters.subject);
+    if (filters.level) params.append('level', filters.level);
+    if (filters.city) params.append('city', filters.city);
+    if (filters.mode) params.append('mode', filters.mode);
+    if (filters.maxPrice) params.append('maxPrice', filters.maxPrice.toString());
+    if (filters.language) params.append('language', filters.language);
+    if (filters.userId) params.append('userId', filters.userId);
+    if (filters.sort) params.append('sort', filters.sort);
+
+    return request<
+      (TeachingOffer & {
+        user: User;
+        categoryName?: string;
+        teacherRating?: number;
+        teacherReviewsCount?: number;
+      })[]
+    >(`/api/offers?${params.toString()}`);
+  },
+
+  getOfferById: (id: string) =>
+    request<
+      TeachingOffer & {
+        user: User;
+        categoryName?: string;
+        teacherProfile?: TeacherProfile;
+        reviews: Review[];
+      }
+    >(`/api/offers/${id}`),
+
+  createOffer: (payload: Partial<TeachingOffer>) =>
+    request<{ offer: TeachingOffer; message: string }>('/api/offers', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateOffer: (id: string, payload: Partial<TeachingOffer>) =>
+    request<{ offer: TeachingOffer; message: string }>(`/api/offers/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteOffer: (id: string) =>
+    request<{ message: string }>(`/api/offers/${id}`, {
+      method: 'DELETE',
+    }),
+
+  // Learner Requests
+  getRequests: (filters: FilterOptions & { userId?: string; budget?: number } = {}) => {
+    const params = new URLSearchParams();
+    if (filters.search) params.append('search', filters.search);
+    if (filters.category) params.append('category', filters.category);
+    if (filters.subject) params.append('subject', filters.subject);
+    if (filters.level) params.append('level', filters.level);
+    if (filters.city) params.append('city', filters.city);
+    if (filters.mode) params.append('mode', filters.mode);
+    if (filters.budget) params.append('budget', filters.budget.toString());
+    if (filters.language) params.append('language', filters.language);
+    if (filters.userId) params.append('userId', filters.userId);
+
+    return request<(LearnerRequest & { user: User; categoryName?: string })[]>(
+      `/api/requests?${params.toString()}`
+    );
+  },
+
+  getRequestById: (id: string) =>
+    request<LearnerRequest & { user: User; categoryName?: string }>(`/api/requests/${id}`),
+
+  createRequest: (payload: Partial<LearnerRequest>) =>
+    request<{ request: LearnerRequest; message: string }>('/api/requests', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateRequest: (id: string, payload: Partial<LearnerRequest>) =>
+    request<{ request: LearnerRequest; message: string }>(`/api/requests/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteRequest: (id: string) =>
+    request<{ message: string }>(`/api/requests/${id}`, {
+      method: 'DELETE',
+    }),
+
+  // Messaging & Conversations
+  getConversations: () =>
+    request<(Conversation & { otherUser?: User; unreadCount: number })[]>('/api/conversations'),
+
+  getMessages: (conversationId: string) =>
+    request<{
+      conversation: Conversation;
+      otherUser?: User;
+      messages: Message[];
+    }>(`/api/conversations/${conversationId}/messages`),
+
+  startConversation: (payload: {
+    recipientId: string;
+    offerId?: string;
+    requestId?: string;
+    initialMessage?: string;
+  }) =>
+    request<{ conversation: Conversation; otherUser: User }>('/api/conversations', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  sendMessage: (conversationId: string, content: string) =>
+    request<Message>(`/api/conversations/${conversationId}/messages`, {
+      method: 'POST',
+      body: JSON.stringify({ content }),
+    }),
+
+  deleteConversation: (conversationId: string) =>
+    request<{ success: boolean; message: string }>(`/api/conversations/${conversationId}`, {
+      method: 'DELETE',
+    }),
+
+  getAdminConversations: () =>
+    request<
+      (Conversation & {
+        participant1: User | null;
+        participant2: User | null;
+        messagesCount: number;
+      })[]
+    >('/api/admin/conversations'),
+
+  // Reviews
+  getTeacherReviews: (teacherId: string) =>
+    request<Review[]>(`/api/reviews/teacher/${teacherId}`),
+
+  postReview: (payload: { teacherId: string; rating: number; comment: string }) =>
+    request<{
+      review: Review;
+      averageRating: number;
+      reviewsCount: number;
+      message: string;
+    }>('/api/reviews', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  // Favorites
+  getFavorites: () => request<Favorite[]>('/api/favorites'),
+
+  toggleFavorite: (payload: { itemType: 'offer' | 'request' | 'teacher'; itemId: string }) =>
+    request<{ isFavorite: boolean; message: string }>('/api/favorites', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  // Reports
+  postReport: (payload: {
+    targetType: 'profile' | 'offer' | 'request' | 'message';
+    targetId: string;
+    targetTitle?: string;
+    reason: 'inappropriate' | 'scam' | 'misinformation' | 'abusive' | 'other';
+    description: string;
+  }) =>
+    request<{ report: Report; message: string }>('/api/reports', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  // Notifications
+  getNotifications: () => request<NotificationItem[]>('/api/notifications'),
+  markNotificationRead: (id: string) =>
+    request<{ success: boolean }>(`/api/notifications/${id}/read`, {
+      method: 'PUT',
+    }),
+  markAllNotificationsRead: () =>
+    request<{ success: boolean }>('/api/notifications/read-all', {
+      method: 'PUT',
+    }),
+
+  // Dashboard summary
+  getDashboardSummary: () =>
+    request<{
+      myOffers: TeachingOffer[];
+      myRequests: LearnerRequest[];
+      favoritesCount: number;
+      conversationsCount: number;
+      unreadMessagesCount: number;
+      teacherProfile?: TeacherProfile;
+      reviewsReceived: Review[];
+      reviewsGiven: Review[];
+    }>('/api/dashboard/summary'),
+
+  // Admin routes
+  getAdminStats: () =>
+    request<{
+      totalUsers: number;
+      activeUsers: number;
+      suspendedUsers: number;
+      teachersCount: number;
+      learnersCount: number;
+      totalOffers: number;
+      activeOffers: number;
+      totalRequests: number;
+      activeRequests: number;
+      totalConversations: number;
+      totalMessages: number;
+      totalReviews: number;
+      pendingReports: number;
+      resolvedReports: number;
+      totalCategories: number;
+      totalCities: number;
+    }>('/api/admin/stats'),
+
+  getAdminUsers: (filters: { search?: string; role?: string; status?: string } = {}) => {
+    const params = new URLSearchParams();
+    if (filters.search) params.append('search', filters.search);
+    if (filters.role) params.append('role', filters.role);
+    if (filters.status) params.append('status', filters.status);
+    return request<User[]>(`/api/admin/users?${params.toString()}`);
+  },
+
+  updateUserStatus: (userId: string, status: 'active' | 'suspended') =>
+    request<{ user: User; message: string }>(`/api/admin/users/${userId}/status`, {
+      method: 'PUT',
+      body: JSON.stringify({ status }),
+    }),
+
+  deleteUser: (userId: string) =>
+    request<{ message: string }>(`/api/admin/users/${userId}`, {
+      method: 'DELETE',
+    }),
+
+  getAdminReports: () => request<Report[]>('/api/admin/reports'),
+
+  updateReportStatus: (reportId: string, status: 'pending' | 'resolved' | 'dismissed') =>
+    request<{ report: Report; message: string }>(`/api/admin/reports/${reportId}`, {
+      method: 'PUT',
+      body: JSON.stringify({ status }),
+    }),
+
+  createCategory: (payload: Partial<Category>) =>
+    request<Category>('/api/admin/categories', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  updateCategory: (id: string, payload: Partial<Category>) =>
+    request<Category>(`/api/admin/categories/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteCategory: (id: string) =>
+    request<{ message: string }>(`/api/admin/categories/${id}`, {
+      method: 'DELETE',
+    }),
+
+  createCity: (payload: Partial<City>) =>
+    request<City>('/api/admin/cities', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  deleteCity: (id: string) =>
+    request<{ message: string }>(`/api/admin/cities/${id}`, {
+      method: 'DELETE',
+    }),
+
+  getAdminReviews: () => request<Review[]>('/api/admin/reviews'),
+
+  deleteReview: (id: string) =>
+    request<{ message: string }>(`/api/admin/reviews/${id}`, {
+      method: 'DELETE',
+    }),
+
+  // PASSERELLE UNIQUE PAYDUNYA (Sénégal & UEMOA)
+  getPaymentPlans: () =>
+    request<{
+      type: PaymentPlanType;
+      title: string;
+      amount: number;
+      currency: string;
+      description: string;
+      features: string[];
+      badgeColor: string;
+      paymentProvider: string;
+    }[]>('/api/payments/plans'),
+
+  getPayDunyaStatus: () =>
+    request<{
+      provider: string;
+      isConfigured: boolean;
+      mode: 'test' | 'live';
+      message: string;
+      plans: {
+        teacher: number;
+        learner: number;
+        currency: string;
+      };
+    }>('/api/payments/paydunya/status'),
+
+  initiatePayment: (payload: {
+    planType: PaymentPlanType;
+    returnUrl?: string;
+    cancelUrl?: string;
+  }) =>
+    request<{
+      success: boolean;
+      transaction: PaymentTransaction;
+      redirectUrl: string;
+      token: string;
+      paymentProvider: string;
+      amount: number;
+      currency: string;
+      isTestMode: boolean;
+      keysConfigured: boolean;
+      message: string;
+    }>('/api/payments/initiate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  verifyPayment: (payload: {
+    transactionId?: string;
+    token?: string;
+  }) =>
+    request<{
+      success: boolean;
+      status: PaymentStatus;
+      transaction: PaymentTransaction;
+      user?: User;
+      message: string;
+    }>('/api/payments/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  getPaymentStatus: (id: string) =>
+    request<{
+      transaction: PaymentTransaction;
+      user?: User;
+    }>(`/api/payments/status/${id}`),
+
+  getMyPayments: () => request<PaymentTransaction[]>('/api/payments/my-history'),
+
+  getAdminPayments: () => request<PaymentTransaction[]>('/api/admin/payments'),
+
+  updateAdminPaymentStatus: (paymentId: string, status: 'completed' | 'failed', note?: string) =>
+    request<{ success: boolean; transaction: PaymentTransaction; message: string }>(
+      `/api/admin/payments/${paymentId}/status`,
+      {
+        method: 'PUT',
+        body: JSON.stringify({ status, note }),
+      }
+    ),
+};

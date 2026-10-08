@@ -1,0 +1,1254 @@
+{
+  "users": [
+    {
+      "id": "user-admin",
+      "email": "admin@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2Eevr9WRE4MmFep/5adjNkzN.1AK1X/nFW",
+      "role": "admin",
+      "firstName": "Alioune",
+      "lastName": "Gueye",
+      "phone": "+221 77 123 45 67",
+      "city": "Dakar",
+      "district": "Plateau",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "bio": "Administrateur Leunkeulé. En charge de la sécurité, modération et qualité des cours au Sénégal.",
+      "languages": [
+        "Français",
+        "Wolof",
+        "Anglais"
+      ],
+      "isTeacher": true,
+      "isLearner": true,
+      "status": "active",
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-teacher-moussa",
+      "email": "moussa.diallo@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2EelANhjcmkO1vIamvsSF4vd2QiyrFZR12",
+      "role": "teacher",
+      "firstName": "Moussa",
+      "lastName": "Diallo",
+      "phone": "+221 78 234 56 78",
+      "city": "Touba",
+      "district": "Darou Marnane",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "bio": "Oustaz diplômé d’études islamiques et arabes. Mémorisation du Saint Coran (Hafiz) et enseignement du Tajwid depuis plus de 8 ans.",
+      "languages": [
+        "Wolof",
+        "Arabe",
+        "Français"
+      ],
+      "isTeacher": true,
+      "isLearner": false,
+      "status": "active",
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-teacher-fatou",
+      "email": "fatou.fall@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2EelANhjcmkO1vIamvsSF4vd2QiyrFZR12",
+      "role": "both",
+      "firstName": "Fatou",
+      "lastName": "Fall",
+      "phone": "+221 77 345 67 89",
+      "city": "Dakar",
+      "district": "Almadies",
+      "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+      "bio": "Professeure d’anglais certifiée CELTA et formatrice TOEFL / IELTS. Spécialisée en conversation pour professionnels et étudiants.",
+      "languages": [
+        "Français",
+        "Anglais",
+        "Wolof"
+      ],
+      "isTeacher": true,
+      "isLearner": true,
+      "status": "active",
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-teacher-amadou",
+      "email": "amadou.ba@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2EelANhjcmkO1vIamvsSF4vd2QiyrFZR12",
+      "role": "teacher",
+      "firstName": "Amadou",
+      "lastName": "Bâ",
+      "phone": "+221 76 456 78 90",
+      "city": "Thiès",
+      "district": "Cité Lamy",
+      "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+      "bio": "Consultant & formateur certifié Microsoft Office Specialist (Excel, Power BI, Modélisation financière). 7 ans d’expérience.",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "isTeacher": true,
+      "isLearner": false,
+      "status": "active",
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-teacher-aissatou",
+      "email": "aissatou.sow@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2EelANhjcmkO1vIamvsSF4vd2QiyrFZR12",
+      "role": "teacher",
+      "firstName": "Aïssatou",
+      "lastName": "Sow",
+      "phone": "+221 77 567 89 01",
+      "city": "Saint-Louis",
+      "district": "Sor",
+      "avatar": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
+      "bio": "Docteure en Mathématiques Appliquées, ancienne enseignante de lycée d’excellence. Préparation intensive au BAC S1, S2 et concours.",
+      "languages": [
+        "Français",
+        "Pulaar",
+        "Wolof"
+      ],
+      "isTeacher": true,
+      "isLearner": false,
+      "status": "active",
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-teacher-cheikh",
+      "email": "cheikh.ndoye@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2EelANhjcmkO1vIamvsSF4vd2QiyrFZR12",
+      "role": "both",
+      "firstName": "Cheikh",
+      "lastName": "Ndoye",
+      "phone": "+221 77 678 90 12",
+      "city": "Dakar",
+      "district": "Mermoz",
+      "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150&auto=format&fit=crop&q=80",
+      "bio": "Ingénieur logiciel full-stack. Formateur en développement web moderne (JavaScript, React, Node.js, Python).",
+      "languages": [
+        "Français",
+        "Anglais",
+        "Wolof"
+      ],
+      "isTeacher": true,
+      "isLearner": true,
+      "status": "active",
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-learner-mariama",
+      "email": "mariama.diop@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2EelANhjcmkO1vIamvsSF4vd2QiyrFZR12",
+      "role": "learner",
+      "firstName": "Mariama",
+      "lastName": "Diop",
+      "phone": "+221 78 789 01 23",
+      "city": "Dakar",
+      "district": "Ouakam",
+      "avatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150&auto=format&fit=crop&q=80",
+      "bio": "Responsable commerciale souhaitant perfectionner son anglais professionnel pour développer ses partenariats à l’international.",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "isTeacher": false,
+      "isLearner": true,
+      "status": "active",
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-learner-ibrahima",
+      "email": "ibrahima.sarr@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2EelANhjcmkO1vIamvsSF4vd2QiyrFZR12",
+      "role": "learner",
+      "firstName": "Ibrahima",
+      "lastName": "Sarr",
+      "phone": "+221 76 890 12 34",
+      "city": "Touba",
+      "district": "Gouye Mbinde",
+      "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+      "bio": "Père de famille à la recherche d’un maître Coran pour cours à domicile pour mes deux enfants de 9 et 12 ans.",
+      "languages": [
+        "Wolof",
+        "Français"
+      ],
+      "isTeacher": false,
+      "isLearner": true,
+      "status": "active",
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-learner-modou",
+      "email": "modou.seck@talentedu.sn",
+      "passwordHash": "$2b$10$oCgCkckxdGmsF37LADa2EelANhjcmkO1vIamvsSF4vd2QiyrFZR12",
+      "role": "learner",
+      "firstName": "Modou",
+      "lastName": "Seck",
+      "phone": "+221 77 901 23 45",
+      "city": "Thiès",
+      "district": "Grand Thiès",
+      "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+      "bio": "Élève en classe de Terminale S2, motivé pour réussir le BAC avec mention en renforçant les Maths et la Physique-Chimie.",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "isTeacher": false,
+      "isLearner": true,
+      "status": "active",
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "user-1791181824253",
+      "email": "gueyealioune20008@gmail.com",
+      "passwordHash": "$2b$10$bKY.w56XssyVHDL7NHAVpe6H/vp65BZVUc4zuo2kvmb0nTUHuYACC",
+      "role": "teacher",
+      "firstName": "Alioune",
+      "lastName": "Gueye",
+      "phone": "788682112",
+      "city": "Dakar",
+      "district": "Keur Massar",
+      "avatar": "data:image/jpeg;base64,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",
+      "bio": "Je suis un enseignant motivé et expérimenté j'enseigne le Coran et le Tadjwiid",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "isTeacher": true,
+      "isLearner": false,
+      "status": "active",
+      "createdAt": "2026-10-05T06:30:24.254Z",
+      "updatedAt": "2026-10-05T07:07:00.269Z"
+    },
+    {
+      "id": "user-1791184007677",
+      "email": "testuser_1791184007393@leunkeule.sn",
+      "passwordHash": "$2b$10$fY.3HRFQhtPYV0CkzRiQ1.5A4PY5pdTDmQn1yY8G1LttJUV8UKZ7m",
+      "role": "both",
+      "firstName": "Babacar",
+      "lastName": "Ndiaye",
+      "phone": "+221 77 999 88 77",
+      "city": "Dakar",
+      "district": "Almadies",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=Babacar%20Ndiaye&backgroundColor=047857,059669,10b981",
+      "bio": "Ingénieur et professeur passionné au Sénégal.",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "isTeacher": true,
+      "isLearner": true,
+      "status": "active",
+      "createdAt": "2026-10-05T07:06:47.677Z",
+      "updatedAt": "2026-10-05T07:06:47.704Z"
+    },
+    {
+      "id": "user-1791184019857-496",
+      "email": "testuser_1791184019546@leunkeule.sn",
+      "passwordHash": "$2b$10$GXlX.rVy4L.4nX/IZuHgzuKaXkFmPDmi0IOQtUHv8u9al9SXVaJ8e",
+      "role": "both",
+      "firstName": "Babacar",
+      "lastName": "Ndiaye",
+      "phone": "+221 77 999 88 77",
+      "city": "Dakar",
+      "district": "Almadies",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=Babacar%20Ndiaye&backgroundColor=047857,059669,10b981",
+      "bio": "Ingénieur et professeur passionné au Sénégal.",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "isTeacher": true,
+      "isLearner": true,
+      "status": "active",
+      "lastLoginAt": "2026-10-05T07:07:00.529Z",
+      "createdAt": "2026-10-05T07:06:59.857Z",
+      "updatedAt": "2026-10-05T07:07:00.529Z"
+    },
+    {
+      "id": "user-1791488275388-154",
+      "email": "gueyealioune866@gmail.com",
+      "passwordHash": "$2b$10$bLcABAMT.ajy9Ve1Obj68eVTsPpv3lbxWWbS8NMkMvU8nb5wjD71O",
+      "role": "teacher",
+      "firstName": "Alioune",
+      "lastName": "Gueye",
+      "phone": "788682112",
+      "city": "Dakar",
+      "district": "Keur Massar",
+      "avatar": "https://api.dicebear.com/7.x/initials/svg?seed=Alioune%20Gueye&backgroundColor=047857,059669,10b981",
+      "bio": "",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "isTeacher": true,
+      "isLearner": false,
+      "status": "active",
+      "lastLoginAt": "2026-10-08T19:37:55.388Z",
+      "createdAt": "2026-10-08T19:37:55.388Z",
+      "updatedAt": "2026-10-08T19:37:55.388Z"
+    }
+  ],
+  "teacher_profiles": [
+    {
+      "id": "tp-moussa",
+      "userId": "user-teacher-moussa",
+      "presentation": "Oustaz Moussa Diallo — Enseignement bienveillant et rigoureux du Coran et des règles de Tajwid.",
+      "subjects": [
+        "Coran",
+        "Tajwid",
+        "Arabe"
+      ],
+      "levels": [
+        "Débutant",
+        "Intermédiaire",
+        "Enfants",
+        "Adultes"
+      ],
+      "experienceYears": 8,
+      "diplomas": "Diplôme Supérieur d’Études Islamiques et Langue Arabe (Université Al-Azhar / Touba)",
+      "certifications": "Ijaza en récitation du Coran selon la riwaya de Warsh an Nafi",
+      "languages": [
+        "Wolof",
+        "Arabe",
+        "Français"
+      ],
+      "city": "Touba",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 4000,
+      "availability": "Tous les soirs de 17h à 21h, et les samedis et dimanches matins",
+      "detailedDescription": "J’accompagne petits et grands dans l’apprentissage du Noble Coran avec la méthode Nourania pour bien articuler les lettres, puis les règles fondamentales du Tajwid. Cours personnalisés selon le rythme de chaque apprenant.",
+      "ratingAverage": 5,
+      "reviewsCount": 4,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "tp-fatou",
+      "userId": "user-teacher-fatou",
+      "presentation": "Fatou Fall — Formatrice d’anglais d’affaires & préparation aux examens internationaux.",
+      "subjects": [
+        "Anglais"
+      ],
+      "levels": [
+        "Débutant (A1)",
+        "Intermédiaire (B1-B2)",
+        "Avancé (C1)",
+        "Professionnel"
+      ],
+      "experienceYears": 6,
+      "diplomas": "Master 2 en Études Anglophones (UCAD) & Certification CELTA Cambridge",
+      "certifications": "IELTS Band 8.5 Certified, TOEFL Specialist",
+      "languages": [
+        "Français",
+        "Anglais",
+        "Wolof"
+      ],
+      "city": "Dakar",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 6500,
+      "availability": "En semaine de 18h à 21h, samedi toute la journée",
+      "detailedDescription": "Apprenez à parler anglais avec aisance et confiance ! Méthode interactive basée sur des situations réelles de travail ou de voyage. Préparation intensive au TOEFL, IELTS et entretiens d’embauche.",
+      "ratingAverage": 4.9,
+      "reviewsCount": 7,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "tp-amadou",
+      "userId": "user-teacher-amadou",
+      "presentation": "Amadou Bâ — Formateur certifié Excel & Outils de productivité.",
+      "subjects": [
+        "Excel",
+        "Word",
+        "Informatique"
+      ],
+      "levels": [
+        "Tous niveaux",
+        "Débutant",
+        "Avancé",
+        "Professionnels & Étudiants"
+      ],
+      "experienceYears": 7,
+      "diplomas": "Licence en Informatique de Gestion (Thiès)",
+      "certifications": "Microsoft Certified: Excel Expert (Office 365)",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "city": "Thiès",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 5000,
+      "availability": "Week-ends et cours du soir en ligne",
+      "detailedDescription": "Automatisez vos calculs, créez des tableaux de bord dynamiques (TCD, formules RECHERCHEX, SI, INDEX/EQUIV) et gagnez du temps précieux dans votre travail quotidien.",
+      "ratingAverage": 4.8,
+      "reviewsCount": 5,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "tp-aissatou",
+      "userId": "user-teacher-aissatou",
+      "presentation": "Dr. Aïssatou Sow — Professeur de Mathématiques & Physique pour Lycée et Supérieur.",
+      "subjects": [
+        "Mathématiques",
+        "Physique"
+      ],
+      "levels": [
+        "Collège (3ème/BFEM)",
+        "Lycée (Seconde, Première, Terminale S1/S2)",
+        "Classes Préparatoires"
+      ],
+      "experienceYears": 10,
+      "diplomas": "Doctorat en Sciences Mathématiques (UGB Saint-Louis)",
+      "certifications": "Agrégation de Mathématiques",
+      "languages": [
+        "Français",
+        "Pulaar",
+        "Wolof"
+      ],
+      "city": "Saint-Louis",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 5000,
+      "availability": "Mercredis après-midi, samedis et dimanches",
+      "detailedDescription": "Pédagogie structurée axée sur la compréhension en profondeur des théorèmes et la résolution d’exercices types BAC. Taux de réussite de 98% chez mes apprenants ces 5 dernières années.",
+      "ratingAverage": 5,
+      "reviewsCount": 6,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "tp-cheikh",
+      "userId": "user-teacher-cheikh",
+      "presentation": "Cheikh Ndoye — Mentor & Développeur Full-Stack Web / Mobile.",
+      "subjects": [
+        "Programmation",
+        "Informatique",
+        "Intelligence artificielle"
+      ],
+      "levels": [
+        "Débutant",
+        "Reconversion",
+        "Intermédiaire"
+      ],
+      "experienceYears": 5,
+      "diplomas": "Diplôme d’Ingénieur en Génie Logiciel (ESP Dakar)",
+      "certifications": "AWS Certified Cloud Practitioner, React Senior Specialist",
+      "languages": [
+        "Français",
+        "Anglais",
+        "Wolof"
+      ],
+      "city": "Dakar",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 7000,
+      "availability": "Samedis et soirs en semaine",
+      "detailedDescription": "Construisez de vraies applications web du monde réel ! Apprentissage progressif : HTML, CSS Tailwind, JavaScript moderne, React, APIs REST et bases de données.",
+      "ratingAverage": 4.9,
+      "reviewsCount": 3,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "tp-user-1791181824253",
+      "userId": "user-1791181824253",
+      "presentation": "Bonjour, je suis Alioune Gueye, enseignant(e) sur Leunkeulé.",
+      "subjects": [],
+      "levels": [
+        "Tous niveaux"
+      ],
+      "experienceYears": 9,
+      "diplomas": "Ijaza coranique ",
+      "certifications": "",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "city": "Dakar",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 3000,
+      "availability": "En semaine et week-end selon arrangement",
+      "detailedDescription": "Je vous enseigne à votre rythme pas a pas jusqu'à votre métrise Parfait ",
+      "ratingAverage": 0,
+      "reviewsCount": 0,
+      "createdAt": "2026-10-05T06:30:24.254Z",
+      "updatedAt": "2026-10-05T07:07:00.269Z"
+    },
+    {
+      "id": "tp-user-1791184007677",
+      "userId": "user-1791184007677",
+      "presentation": "Bonjour, je suis Babacar Ndiaye, enseignant(e) sur Leunkeulé.",
+      "subjects": [],
+      "levels": [
+        "Tous niveaux"
+      ],
+      "experienceYears": 1,
+      "diplomas": "",
+      "certifications": "",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "city": "Dakar",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 5000,
+      "availability": "En semaine et week-end selon arrangement",
+      "detailedDescription": "",
+      "ratingAverage": 0,
+      "reviewsCount": 0,
+      "createdAt": "2026-10-05T07:06:47.677Z",
+      "updatedAt": "2026-10-05T07:06:47.677Z"
+    },
+    {
+      "id": "tp-user-1791184019857-496",
+      "userId": "user-1791184019857-496",
+      "presentation": "Bonjour, je suis Babacar Ndiaye, enseignant(e) sur Leunkeulé.",
+      "subjects": [],
+      "levels": [
+        "Tous niveaux"
+      ],
+      "experienceYears": 1,
+      "diplomas": "",
+      "certifications": "",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "city": "Dakar",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 5000,
+      "availability": "En semaine et week-end selon arrangement",
+      "detailedDescription": "",
+      "ratingAverage": 0,
+      "reviewsCount": 0,
+      "createdAt": "2026-10-05T07:06:59.857Z",
+      "updatedAt": "2026-10-05T07:06:59.890Z"
+    },
+    {
+      "id": "tp-user-1791488275388-154",
+      "userId": "user-1791488275388-154",
+      "presentation": "Bonjour, je suis Alioune Gueye, enseignant(e) sur Leunkeulé.",
+      "subjects": [],
+      "levels": [
+        "Tous niveaux"
+      ],
+      "experienceYears": 1,
+      "diplomas": "",
+      "certifications": "",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "city": "Dakar",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 5000,
+      "availability": "En semaine et week-end selon arrangement",
+      "detailedDescription": "",
+      "ratingAverage": 0,
+      "reviewsCount": 0,
+      "createdAt": "2026-10-08T19:37:55.388Z",
+      "updatedAt": "2026-10-08T19:37:55.388Z"
+    },
+    {
+      "id": "tp-user-1791490630142-258",
+      "userId": "user-1791490630142-258",
+      "presentation": "Bonjour, je suis Test PayDunya, enseignant(e) sur Leunkeulé.",
+      "subjects": [],
+      "levels": [
+        "Tous niveaux"
+      ],
+      "experienceYears": 1,
+      "diplomas": "",
+      "certifications": "",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "city": "Dakar",
+      "inPerson": true,
+      "online": true,
+      "hourlyRate": 5000,
+      "availability": "En semaine et week-end selon arrangement",
+      "detailedDescription": "",
+      "ratingAverage": 0,
+      "reviewsCount": 0,
+      "createdAt": "2026-10-08T20:17:10.142Z",
+      "updatedAt": "2026-10-08T20:17:10.142Z"
+    }
+  ],
+  "teaching_offers": [
+    {
+      "id": "offer-1791183536636",
+      "userId": "user-1791181824253",
+      "title": "Cours Coranique et Tadjwiid",
+      "categoryId": "cat-religieux",
+      "subject": "Coran",
+      "level": "Tous niveaux",
+      "description": "Dans mes on va apprendre tout ce que vous aurez besoin sur le Tadjwiid et une métrise Parfait. Nos cours va dérouler dans WhatsApp ou Google meet",
+      "city": "Dakar",
+      "mode": "online",
+      "hourlyRate": 3000,
+      "availability": "En semaine après 20h et le week-end",
+      "languages": [
+        "Français",
+        "Wolof",
+        "Arabe"
+      ],
+      "experience": "Plusieurs années d’expérience",
+      "status": "active",
+      "viewsCount": 2,
+      "createdAt": "2026-10-05T06:58:56.636Z",
+      "updatedAt": "2026-10-05T06:58:56.636Z"
+    },
+    {
+      "id": "offer-coran-touba",
+      "userId": "user-teacher-moussa",
+      "title": "Cours de Coran & règles de Tajwid à domicile ou en ligne",
+      "categoryId": "cat-religieux",
+      "subject": "Coran",
+      "level": "Tous niveaux (Enfants & Adultes)",
+      "description": "Apprentissage pas à pas de la lecture du Saint Coran avec la méthode Nourania. Correction minutieuse de la prononciation (Makharij al-Huruf) et règles de Tajwid. Séances adaptées aux enfants comme aux adultes.",
+      "city": "Touba",
+      "mode": "both",
+      "hourlyRate": 4000,
+      "availability": "En semaine après 17h, week-ends le matin",
+      "languages": [
+        "Wolof",
+        "Arabe",
+        "Français"
+      ],
+      "experience": "8 ans d’enseignement en Daara moderne et cours particuliers",
+      "status": "active",
+      "viewsCount": 142,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "offer-anglais-dakar",
+      "userId": "user-teacher-fatou",
+      "title": "Anglais Général & Professionnel : Prise de parole & Préparation TOEFL/IELTS",
+      "categoryId": "cat-langues",
+      "subject": "Anglais",
+      "level": "Débutant à Avancé",
+      "description": "Débloquez votre expression orale ! Cours dynamiques axés sur la pratique, le vocabulaire du travail, la fluidité et la réduction de l’accent. Sessions individuelles en présentiel à Dakar ou via Google Meet.",
+      "city": "Dakar",
+      "mode": "both",
+      "hourlyRate": 6500,
+      "availability": "Soirées en semaine et le samedi",
+      "languages": [
+        "Français",
+        "Anglais",
+        "Wolof"
+      ],
+      "experience": "6 ans d’expérience avec des professionnels et candidats aux bourses",
+      "status": "active",
+      "viewsCount": 285,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "offer-excel-thies",
+      "userId": "user-teacher-amadou",
+      "title": "Formation Pratique Excel : De Zéro à Tableaux de Bord de Gestion",
+      "categoryId": "cat-informatique",
+      "subject": "Excel",
+      "level": "Tous niveaux",
+      "description": "Maîtrisez le tableur numéro 1 en entreprise ! Formules indispensables (RECHERCHEX, SI, SOMME.SI.ENS), Tableaux croisés dynamiques, graphiques percutants et nettoyage de données. Cas pratiques réels fournis.",
+      "city": "Thiès",
+      "mode": "both",
+      "hourlyRate": 5000,
+      "availability": "Week-ends et soirs en visio",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "experience": "7 ans de formation en entreprise et universités",
+      "status": "active",
+      "viewsCount": 198,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "offer-maths-saint-louis",
+      "userId": "user-teacher-aissatou",
+      "title": "Soutien d’Excellence en Mathématiques & Physique (Terminale S1/S2 & BAC)",
+      "categoryId": "cat-scolaire",
+      "subject": "Mathématiques",
+      "level": "Lycée (Terminale S1, S2)",
+      "description": "Préparez votre baccalauréat avec sérénité ! Analyse, probabilités, géométrie dans l’espace, mécanique et chimie. Fiches synthétiques d’exercices corrigés et méthodologie rigoureuse pour décrocher une mention.",
+      "city": "Saint-Louis",
+      "mode": "both",
+      "hourlyRate": 5000,
+      "availability": "Mercredi, samedi et dimanche",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "experience": "10 ans en lycée d’excellence et classes préparatoires",
+      "status": "active",
+      "viewsCount": 310,
+      "createdAt": "2026-10-03T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "offer-web-dakar",
+      "userId": "user-teacher-cheikh",
+      "title": "Apprenez à coder des sites et applications web modernes (React & Node.js)",
+      "categoryId": "cat-informatique",
+      "subject": "Programmation",
+      "level": "Débutant & Reconversion",
+      "description": "Formation pratique orientée projet. Vous créerez vos propres sites web interactifs en apprenant JavaScript, React, Tailwind CSS et les bases des serveurs web. Idéal pour débuter dans la tech.",
+      "city": "Dakar",
+      "mode": "both",
+      "hourlyRate": 7000,
+      "availability": "Samedis et dimanches",
+      "languages": [
+        "Français",
+        "Anglais"
+      ],
+      "experience": "5 ans en tant que développeur full-stack tech lead",
+      "status": "active",
+      "viewsCount": 175,
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "offer-arabe-thies",
+      "userId": "user-teacher-moussa",
+      "title": "Initiation et Perfectionnement en Langue Arabe (Écrit et Parlé)",
+      "categoryId": "cat-langues",
+      "subject": "Arabe",
+      "level": "Débutant & Intermédiaire",
+      "description": "Cours d’arabe classique pour adultes et jeunes : grammaire simplifiée (Nahw), vocabulaire usuel, conjugaison et lecture fluide de textes arabes.",
+      "city": "Thiès",
+      "mode": "online",
+      "hourlyRate": 3500,
+      "availability": "Mardis et jeudis à 18h",
+      "languages": [
+        "Wolof",
+        "Arabe",
+        "Français"
+      ],
+      "experience": "8 ans d’enseignement de la langue arabe",
+      "status": "active",
+      "viewsCount": 92,
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    }
+  ],
+  "learner_requests": [
+    {
+      "id": "req-anglais-dakar",
+      "userId": "user-learner-mariama",
+      "title": "Je cherche un professeur d’anglais pour améliorer mon niveau à Dakar",
+      "categoryId": "cat-langues",
+      "subject": "Anglais",
+      "level": "Intermédiaire",
+      "description": "Je souhaite travailler mon anglais parlé pour des réunions professionnelles avec des partenaires anglophones. Recherche quelqu’un de très dynamique avec qui pratiquer la conversation 2 heures par semaine.",
+      "city": "Dakar",
+      "budget": 6000,
+      "mode": "both",
+      "availability": "En semaine à partir de 18h30 ou le samedi matin",
+      "languages": [
+        "Français",
+        "Anglais"
+      ],
+      "status": "active",
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "req-coran-touba",
+      "userId": "user-learner-ibrahima",
+      "title": "Recherche enseignant du Coran à domicile pour deux enfants (9 et 12 ans)",
+      "categoryId": "cat-religieux",
+      "subject": "Coran",
+      "level": "Débutant",
+      "description": "Nous cherchons un maître Coran bienveillant et assidu pour enseigner les bases de la récitation et la mémorisation des petites sourates à domicile à Touba (quartier Gouye Mbinde).",
+      "city": "Touba",
+      "budget": 4000,
+      "mode": "in_person",
+      "availability": "Mercredi après-midi et week-end",
+      "languages": [
+        "Wolof"
+      ],
+      "status": "active",
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "req-maths-thies",
+      "userId": "user-learner-modou",
+      "title": "Recherche tuteur en Mathématiques et Physique pour Terminale S2 à Thiès",
+      "categoryId": "cat-scolaire",
+      "subject": "Mathématiques",
+      "level": "Terminale S2",
+      "description": "Je prépare mon BAC S2 et j’ai des difficultés sur les intégrales, les fonctions logarithmes et les séries d’exercices de physique. Recherche cours de soutien intensif hebdomadaire.",
+      "city": "Thiès",
+      "budget": 4500,
+      "mode": "both",
+      "availability": "Samedi après-midi et dimanche",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "status": "active",
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    },
+    {
+      "id": "req-excel-dakar",
+      "userId": "user-learner-mariama",
+      "title": "Recherche formateur Excel pour gestion de stock et petites factures",
+      "categoryId": "cat-informatique",
+      "subject": "Excel",
+      "level": "Débutant",
+      "description": "Je gère une petite activité commerciale et j’ai besoin d’apprendre à créer des tableaux de suivi automatisés avec calcul automatique des marges et alertes de stock.",
+      "city": "Dakar",
+      "budget": 5000,
+      "mode": "both",
+      "availability": "Dimanche ou cours en soirée",
+      "languages": [
+        "Français",
+        "Wolof"
+      ],
+      "status": "active",
+      "createdAt": "2026-10-04T06:24:39.617Z",
+      "updatedAt": "2026-10-05T06:24:39.616Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-religieux",
+      "name": "Religieux",
+      "slug": "religieux",
+      "description": "Apprentissage du Noble Coran, Tajwid, Fiqh, Arabe religieux et Hadiths.",
+      "icon": "BookOpen",
+      "subjects": [
+        "Coran",
+        "Tajwid",
+        "Arabe",
+        "Hadith",
+        "Fiqh"
+      ]
+    },
+    {
+      "id": "cat-langues",
+      "name": "Langues",
+      "slug": "langues",
+      "description": "Perfectionnement et initiation en langues locales et internationales.",
+      "icon": "Languages",
+      "subjects": [
+        "Français",
+        "Anglais",
+        "Wolof",
+        "Espagnol",
+        "Arabe"
+      ]
+    },
+    {
+      "id": "cat-scolaire",
+      "name": "Scolaire",
+      "slug": "scolaire",
+      "description": "Soutien scolaire primaire, collège, lycée (BFEM, BAC) et supérieur.",
+      "icon": "GraduationCap",
+      "subjects": [
+        "Mathématiques",
+        "Physique",
+        "Chimie",
+        "Français",
+        "Histoire-Géographie",
+        "Philosophie"
+      ]
+    },
+    {
+      "id": "cat-informatique",
+      "name": "Informatique & Digital",
+      "slug": "informatique",
+      "description": "Bureautique, programmation, data, bureautique pro et intelligence artificielle.",
+      "icon": "Code",
+      "subjects": [
+        "Informatique",
+        "Excel",
+        "Word",
+        "PowerPoint",
+        "Programmation",
+        "Intelligence artificielle"
+      ]
+    },
+    {
+      "id": "cat-professionnel",
+      "name": "Professionnel & Entrepreneuriat",
+      "slug": "professionnel",
+      "description": "Compétences métiers, gestion, marketing, comptabilité et création de business.",
+      "icon": "Briefcase",
+      "subjects": [
+        "Marketing",
+        "Design",
+        "Communication",
+        "Comptabilité",
+        "Entrepreneuriat"
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "id": "city-dakar",
+      "name": "Dakar",
+      "region": "Dakar",
+      "isPopular": true
+    },
+    {
+      "id": "city-thies",
+      "name": "Thiès",
+      "region": "Thiès",
+      "isPopular": true
+    },
+    {
+      "id": "city-saint-louis",
+      "name": "Saint-Louis",
+      "region": "Saint-Louis",
+      "isPopular": true
+    },
+    {
+      "id": "city-touba",
+      "name": "Touba",
+      "region": "Diourbel",
+      "isPopular": true
+    },
+    {
+      "id": "city-kaolack",
+      "name": "Kaolack",
+      "region": "Kaolack",
+      "isPopular": true
+    },
+    {
+      "id": "city-ziguinchor",
+      "name": "Ziguinchor",
+      "region": "Ziguinchor",
+      "isPopular": true
+    },
+    {
+      "id": "city-diourbel",
+      "name": "Diourbel",
+      "region": "Diourbel",
+      "isPopular": false
+    },
+    {
+      "id": "city-louga",
+      "name": "Louga",
+      "region": "Louga",
+      "isPopular": false
+    },
+    {
+      "id": "city-mbour",
+      "name": "Mbour",
+      "region": "Thiès",
+      "isPopular": true
+    },
+    {
+      "id": "city-rufisque",
+      "name": "Rufisque",
+      "region": "Dakar",
+      "isPopular": true
+    },
+    {
+      "id": "city-kolda",
+      "name": "Kolda",
+      "region": "Kolda",
+      "isPopular": false
+    },
+    {
+      "id": "city-tambacounda",
+      "name": "Tambacounda",
+      "region": "Tambacounda",
+      "isPopular": false
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv-1",
+      "participant1Id": "user-learner-mariama",
+      "participant2Id": "user-teacher-fatou",
+      "offerId": "offer-anglais-dakar",
+      "offerTitle": "Anglais Général & Professionnel",
+      "lastMessageText": "Parfait, nous pouvons commencer ce samedi à 10h pour le premier cours d’évaluation.",
+      "lastMessageAt": "2026-10-04T06:24:39.617Z",
+      "createdAt": "2026-10-03T06:24:39.617Z"
+    },
+    {
+      "id": "conv-2",
+      "participant1Id": "user-learner-ibrahima",
+      "participant2Id": "user-teacher-moussa",
+      "offerId": "offer-coran-touba",
+      "offerTitle": "Cours de Coran & règles de Tajwid",
+      "lastMessageText": "Wa alaykoum salam Oustaz, seriez-vous disponible pour passer à la maison ce mercredi ?",
+      "lastMessageAt": "2026-10-04T06:24:39.617Z",
+      "createdAt": "2026-10-03T06:24:39.617Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1",
+      "conversationId": "conv-1",
+      "senderId": "user-learner-mariama",
+      "receiverId": "user-teacher-fatou",
+      "content": "Bonjour Madame Fall, j’ai vu votre annonce pour les cours d’anglais à Dakar. Êtes-vous disponible les samedis matins ?",
+      "read": true,
+      "createdAt": "2026-10-03T06:24:39.617Z"
+    },
+    {
+      "id": "msg-2",
+      "conversationId": "conv-1",
+      "senderId": "user-teacher-fatou",
+      "receiverId": "user-learner-mariama",
+      "content": "Bonjour Mariama ! Oui tout à fait, le samedi matin est parfait. Avez-vous déjà passé un test de niveau ou souhaitez-vous un bilan lors de la première séance ?",
+      "read": true,
+      "createdAt": "2026-10-03T06:24:39.617Z"
+    },
+    {
+      "id": "msg-3",
+      "conversationId": "conv-1",
+      "senderId": "user-learner-mariama",
+      "receiverId": "user-teacher-fatou",
+      "content": "Je préfère faire un bilan avec vous pour cibler mes lacunes à l’oral.",
+      "read": true,
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    },
+    {
+      "id": "msg-4",
+      "conversationId": "conv-1",
+      "senderId": "user-teacher-fatou",
+      "receiverId": "user-learner-mariama",
+      "content": "Parfait, nous pouvons commencer ce samedi à 10h pour le premier cours d’évaluation.",
+      "read": false,
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    },
+    {
+      "id": "msg-5",
+      "conversationId": "conv-2",
+      "senderId": "user-learner-ibrahima",
+      "receiverId": "user-teacher-moussa",
+      "content": "Salam alaykoum Oustaz Moussa, j’aimerais savoir si vous donnez des cours de Coran à domicile dans le quartier Gouye Mbinde ?",
+      "read": true,
+      "createdAt": "2026-10-03T06:24:39.617Z"
+    },
+    {
+      "id": "msg-6",
+      "conversationId": "conv-2",
+      "senderId": "user-teacher-moussa",
+      "receiverId": "user-learner-ibrahima",
+      "content": "Wa alaykoum salam mon frère. Oui, je me déplace régulièrement à Gouye Mbinde.",
+      "read": true,
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    },
+    {
+      "id": "msg-7",
+      "conversationId": "conv-2",
+      "senderId": "user-learner-ibrahima",
+      "receiverId": "user-teacher-moussa",
+      "content": "Wa alaykoum salam Oustaz, seriez-vous disponible pour passer à la maison ce mercredi ?",
+      "read": false,
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    }
+  ],
+  "favorites": [
+    {
+      "id": "fav-1",
+      "userId": "user-learner-mariama",
+      "itemType": "offer",
+      "itemId": "offer-anglais-dakar",
+      "createdAt": "2026-10-03T06:24:39.617Z"
+    },
+    {
+      "id": "fav-2",
+      "userId": "user-learner-ibrahima",
+      "itemType": "teacher",
+      "itemId": "user-teacher-moussa",
+      "createdAt": "2026-10-03T06:24:39.617Z"
+    },
+    {
+      "id": "fav-3",
+      "userId": "user-learner-modou",
+      "itemType": "offer",
+      "itemId": "offer-maths-saint-louis",
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev-1",
+      "teacherId": "user-teacher-moussa",
+      "authorId": "user-learner-ibrahima",
+      "authorName": "Ibrahima Sarr",
+      "authorAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80",
+      "rating": 5,
+      "comment": "Macha’Allah, Oustaz Moussa est d’une patience remarquable avec les enfants. En seulement quelques semaines, leur récitation s’est grandement améliorée.",
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    },
+    {
+      "id": "rev-2",
+      "teacherId": "user-teacher-fatou",
+      "authorId": "user-learner-mariama",
+      "authorName": "Mariama Diop",
+      "authorAvatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150&auto=format&fit=crop&q=80",
+      "rating": 5,
+      "comment": "Fatou est exceptionnelle ! Très pédagogue, ses cours d’anglais sont vivants et m’ont permis d’animer ma première réunion en anglais sans panique.",
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    },
+    {
+      "id": "rev-3",
+      "teacherId": "user-teacher-amadou",
+      "authorId": "user-learner-modou",
+      "authorName": "Modou Seck",
+      "authorAvatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+      "rating": 5,
+      "comment": "Très bonne formation Excel. Les explications sont claires et les exercices correspondent exactement à ce dont on a besoin en entreprise.",
+      "createdAt": "2026-10-03T06:24:39.617Z"
+    },
+    {
+      "id": "rev-4",
+      "teacherId": "user-teacher-aissatou",
+      "authorId": "user-learner-modou",
+      "authorName": "Modou Seck",
+      "authorAvatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+      "rating": 5,
+      "comment": "Le Dr. Sow m’a débloqué sur la géométrie dans l’espace et les intégrales. Ses fiches récapitulatives sont de véritables pépites pour le BAC.",
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    }
+  ],
+  "reports": [
+    {
+      "id": "rep-1",
+      "reporterId": "user-learner-modou",
+      "reporterName": "Modou Seck",
+      "targetType": "offer",
+      "targetId": "offer-web-dakar",
+      "targetTitle": "Apprenez à coder des sites et applications web",
+      "reason": "other",
+      "description": "Test de signalement de démonstration pour vérifier le panneau d’administration.",
+      "status": "pending",
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1",
+      "userId": "user-teacher-fatou",
+      "type": "message",
+      "title": "Nouveau message reçu",
+      "message": "Mariama Diop vous a envoyé un message pour votre cours d’anglais.",
+      "link": "/messages",
+      "read": false,
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    },
+    {
+      "id": "notif-2",
+      "userId": "user-teacher-moussa",
+      "type": "review",
+      "title": "Nouvel avis 5 étoiles reçu !",
+      "message": "Ibrahima Sarr vous a laissé une note de 5/5 avec un commentaire.",
+      "link": "/profil",
+      "read": true,
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    },
+    {
+      "id": "notif-3",
+      "userId": "user-admin",
+      "type": "report",
+      "title": "Nouveau signalement à vérifier",
+      "message": "Un utilisateur a soumis un signalement dans l’administration.",
+      "link": "/admin",
+      "read": false,
+      "createdAt": "2026-10-04T06:24:39.617Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "tx-pd-1791490875961-3730",
+      "userId": "user-1791488275388-154",
+      "userType": "teacher",
+      "userEmail": "gueyealioune866@gmail.com",
+      "userName": "Alioune Gueye",
+      "planType": "teacher_pass",
+      "planTitle": "Accès enseignant — 800 FCFA",
+      "amount": 800,
+      "currency": "FCFA",
+      "paymentProvider": "paydunya",
+      "transactionRef": "LK-PD-MUZZEURD-289",
+      "paydunyaToken": "test_DWAtGHGubv",
+      "paydunyaInvoiceUrl": "https://app.paydunya.com/sandbox-checkout/invoice/test_DWAtGHGubv",
+      "status": "pending",
+      "statusMessage": "Paiement en attente de confirmation",
+      "createdAt": "2026-10-08T20:21:15.961Z",
+      "updatedAt": "2026-10-08T20:21:15.961Z",
+      "metadata": {
+        "isTestMode": true,
+        "keysConfigured": true,
+        "provider": "paydunya"
+      }
+    },
+    {
+      "id": "tx-pd-1791489415289-8190",
+      "userId": "user-1791488275388-154",
+      "userType": "teacher",
+      "userEmail": "gueyealioune866@gmail.com",
+      "userName": "Alioune Gueye",
+      "planType": "teacher_pass",
+      "planTitle": "Accès enseignant — 800 FCFA",
+      "amount": 800,
+      "currency": "FCFA",
+      "paymentProvider": "paydunya",
+      "transactionRef": "LK-PD-MUZYJJP5-741",
+      "paydunyaToken": "test_rgfU9RjVed",
+      "paydunyaInvoiceUrl": "https://app.paydunya.com/sandbox-checkout/invoice/test_rgfU9RjVed",
+      "status": "pending",
+      "statusMessage": "Paiement en attente de confirmation",
+      "createdAt": "2026-10-08T19:56:55.288Z",
+      "updatedAt": "2026-10-08T19:56:55.288Z",
+      "metadata": {
+        "isTestMode": true,
+        "keysConfigured": true,
+        "provider": "paydunya"
+      }
+    },
+    {
+      "id": "tx-pd-1791488623332-3500",
+      "userId": "user-1791488275388-154",
+      "userType": "teacher",
+      "userEmail": "gueyealioune866@gmail.com",
+      "userName": "Alioune Gueye",
+      "planType": "teacher_pass",
+      "planTitle": "Accès enseignant — 800 FCFA",
+      "amount": 800,
+      "currency": "FCFA",
+      "paymentProvider": "paydunya",
+      "transactionRef": "LK-PD-MUZY2KMC-170",
+      "paydunyaToken": "test_DnuKXv4c6U",
+      "paydunyaInvoiceUrl": "https://app.paydunya.com/sandbox-checkout/invoice/test_DnuKXv4c6U",
+      "status": "pending",
+      "statusMessage": "Paiement en attente de confirmation",
+      "createdAt": "2026-10-08T19:43:43.332Z",
+      "updatedAt": "2026-10-08T19:43:43.332Z",
+      "metadata": {
+        "isTestMode": true,
+        "keysConfigured": true,
+        "provider": "paydunya"
+      }
+    }
+  ]
+}
