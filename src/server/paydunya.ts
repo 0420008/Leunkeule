@@ -1,5 +1,11 @@
 import crypto from 'crypto';
+import dotenv from 'dotenv';
 import { db } from './db.ts';
+
+dotenv.config();
+if (!process.env.PAYDUNYA_MASTER_KEY) {
+  dotenv.config({ path: '.env.example' });
+}
 
 /**
  * Intégration Passerelle Officielle PAYDUNYA (Sénégal & UEMOA)
@@ -51,10 +57,8 @@ export interface PayDunyaConfirmResponse {
 }
 
 export class PayDunyaService {
-  private config: PayDunyaConfig;
-
-  constructor() {
-    this.config = {
+  private get config(): PayDunyaConfig {
+    return {
       masterKey: process.env.PAYDUNYA_MASTER_KEY || '',
       privateKey: process.env.PAYDUNYA_PRIVATE_KEY || '',
       publicKey: process.env.PAYDUNYA_PUBLIC_KEY || '',
@@ -64,10 +68,11 @@ export class PayDunyaService {
   }
 
   public isConfigured(): boolean {
+    const cfg = this.config;
     return Boolean(
-      this.config.masterKey &&
-      this.config.privateKey &&
-      this.config.token
+      cfg.masterKey &&
+      cfg.privateKey &&
+      cfg.token
     );
   }
 
@@ -82,11 +87,12 @@ export class PayDunyaService {
   }
 
   private getHeaders(): Record<string, string> {
+    const cfg = this.config;
     return {
       'Content-Type': 'application/json',
-      'PAYDUNYA-MASTER-KEY': this.config.masterKey,
-      'PAYDUNYA-PRIVATE-KEY': this.config.privateKey,
-      'PAYDUNYA-TOKEN': this.config.token,
+      'PAYDUNYA-MASTER-KEY': cfg.masterKey,
+      'PAYDUNYA-PRIVATE-KEY': cfg.privateKey,
+      'PAYDUNYA-TOKEN': cfg.token,
     };
   }
 
