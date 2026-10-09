@@ -9,5 +9,17 @@
       <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#022c22" flood-opacity="0.4" />
     </filter>
   </defs>
-  \<image href="logo.png" width="512" height="512" />
+  <!-- Background -->
+<image href="icon.png" width="512"
+rect width="512" height="512" rx="112" fill=
+
+<!-- Inner subtle border -->
+<rect x="16" y="16" width="480" height="480"
+
+<!-- Bold Letter L with shadow -->
+<text x="256" y="365" font-family="-apple-sys
+
+<!-- Golden accent dot for Senegal education
+<circle cx="370" cy="140" r="28" fill="#fbf2
+  
   
