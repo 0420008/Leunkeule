@@ -30,6 +30,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
   </head>
+  <!-- Écran de démarrage avec votre logo -->
+<div id="splash-screen" style="position:fixed;inset:0;background:#ffffff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99999;transition:opacity 0.4s ease;">
+  <img src="/logo.png" alt="Leunkeulé" style="width:140px;height:140px;object-fit:contain;animation:pulse 2s infinite;" />
+  <p style="margin-top:16px;font-family:sans-serif;font-weight:700;font-size:20px;color:#059669;letter-spacing:0.5px;">Leunkeulé</p>
+</div>
+
+<script>
+  window.addEventListener('load', function() {
+    var splash = document.getElementById('splash-screen');
+    if (splash) {
+      splash.style.opacity = '0';
+      setTimeout(function() { splash.remove(); }, 400);
+    }
+  });
+</script>
   <body class="font-sans antialiased text-slate-900 dark:text-slate-100 bg-slate-50 dark:bg-slate-950 min-h-screen selection:bg-emerald-500 selection:text-white transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
