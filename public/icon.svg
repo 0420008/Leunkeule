@@ -9,6 +9,5 @@
       <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#022c22" flood-opacity="0.4" />
     </filter>
   </defs>
-  <!-- Background -->
   <image href="icon.png" width="512" height="512" />
   
