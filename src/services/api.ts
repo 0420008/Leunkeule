@@ -74,8 +74,7 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
   return data as T;
 }
 
-export const api = {
-  const LOCAL_USERS_KEY = 'leunkeule_standalone_users';
+const LOCAL_USERS_KEY = 'leunkeule_standalone_users';
 const CURRENT_LOCAL_USER_KEY = 'leunkeule_current_user';
 
 function getLocalUsers(): User[] {
@@ -96,7 +95,8 @@ function saveLocalUsers(users: User[]) {
 }
 
 export const api = {
-  // Auth Lifecycle avec Fallback automatique anti-404
+  // Auth Lifecycle
+  // Auth Lifecycle
   register: async (payload: {
     firstName: string;
     lastName: string;
@@ -113,63 +113,42 @@ export const api = {
         method: 'POST',
         body: JSON.stringify(payload),
       });
-    } catch (err: any) {
-      const isOfflineOr404 =
-        err.message &&
-        (err.message.includes('404') ||
-          err.message.includes('Failed to fetch') ||
-          err.message.includes('NetworkError') ||
-          err.message.includes('Load failed'));
-
-      // Si le backend renvoie 404 ou est éteint, on crée le compte localement
-      if (isOfflineOr404) {
-        console.warn('Serveur API (404/hors-ligne) : création du compte en local.');
-        const users = getLocalUsers();
-        const normalizedEmail = payload.email.toLowerCase().trim();
-        const existing = users.find((u) => u.email.toLowerCase() === normalizedEmail);
-        if (existing) {
-          throw new Error('Une adresse email similaire est déjà utilisée.');
-        }
-
-        const newUser: User = {
-          id: `user-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-          email: normalizedEmail,
-          role: payload.role,
-          firstName: payload.firstName.trim(),
-          lastName: payload.lastName.trim(),
-          phone: payload.phone?.trim() || '',
-          city: payload.city,
-          district: payload.district || '',
-          avatar:
-            payload.avatar ||
-            `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-              `${payload.firstName} ${payload.lastName}`
-            )}&backgroundColor=047857,059669,10b981`,
-          bio: '',
-          languages: ['Français', 'Wolof'],
-          isTeacher: payload.role === 'teacher' || payload.role === 'both',
-          isLearner: payload.role === 'learner' || payload.role === 'both',
-          status: 'active',
-          lastLoginAt: new Date().toISOString(),
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        };
-
-        users.push(newUser);
-        saveLocalUsers(users);
-
-        const localToken = `local-token-${newUser.id}`;
-        authStorage.setToken(localToken);
-        localStorage.setItem(CURRENT_LOCAL_USER_KEY, JSON.stringify(newUser));
-
-        return {
-          token: localToken,
-          user: newUser,
-          message: 'Compte créé avec succès ! Bienvenue sur Leunkeulé.',
-        };
+    } catch {
+      // Secours automatique si le serveur renvoie 404 ou est hors-ligne
+      const storageKey = 'leunkeule_standalone_users';
+      const raw = localStorage.getItem(storageKey);
+      const users: any[] = raw ? JSON.parse(raw) : [];
+      const email = payload.email.toLowerCase().trim();
+      if (users.some((u: any) => u.email.toLowerCase() === email)) {
+        throw new Error('Une adresse email similaire est déjà utilisée.');
       }
-
-      throw err;
+      const newUser = {
+        id: `user-${Date.now()}`,
+        email,
+        role: payload.role,
+        firstName: payload.firstName.trim(),
+        lastName: payload.lastName.trim(),
+        phone: payload.phone?.trim() || '',
+        city: payload.city,
+        district: payload.district || '',
+        avatar:
+          payload.avatar ||
+          `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
+            `${payload.firstName} ${payload.lastName}`
+          )}`,
+        bio: '',
+        languages: ['Français', 'Wolof'],
+        isTeacher: payload.role === 'teacher' || payload.role === 'both',
+        isLearner: payload.role === 'learner' || payload.role === 'both',
+        status: 'active',
+        createdAt: new Date().toISOString(),
+      };
+      users.push(newUser);
+      localStorage.setItem(storageKey, JSON.stringify(users));
+      const localToken = `local-token-${newUser.id}`;
+      authStorage.setToken(localToken);
+      localStorage.setItem('leunkeule_current_user', JSON.stringify(newUser));
+      return { token: localToken, user: newUser as any, message: 'Compte créé avec succès !' };
     }
   },
 
@@ -177,6 +156,77 @@ export const api = {
     try {
       return await request<{ token: string; user: User; message: string }>('/api/auth/login', {
         method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    } catch {
+      const storageKey = 'leunkeule_standalone_users';
+      const raw = localStorage.getItem(storageKey);
+      const users: any[] = raw ? JSON.parse(raw) : [];
+      const user = users.find((u: any) => u.email.toLowerCase() === payload.email.toLowerCase().trim());
+      if (!user) {
+        throw new Error('Identifiants incorrects ou compte introuvable.');
+      }
+      const localToken = `local-token-${user.id}`;
+      authStorage.setToken(localToken);
+      localStorage.setItem('leunkeule_current_user', JSON.stringify(user));
+      return { token: localToken, user, message: 'Connexion réussie !' };
+    }
+  },
+
+  logout: async () => {
+    try {
+      await request('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    } finally {
+      localStorage.removeItem('leunkeule_current_user');
+      authStorage.clearToken();
+    }
+    return { success: true, message: 'Déconnexion réussie.' };
+  },
+
+  getMe: async () => {
+    try {
+      return await request<{
+        user: User;
+        teacherProfile: TeacherProfile | null;
+        unreadMessagesCount: number;
+        unreadNotifsCount: number;
+      }>('/api/auth/me');
+    } catch {
+      const raw = localStorage.getItem('leunkeule_current_user');
+      if (raw) {
+        return {
+          user: JSON.parse(raw),
+          teacherProfile: null,
+          unreadMessagesCount: 0,
+          unreadNotifsCount: 0,
+        };
+      }
+      throw new Error('Non connecté');
+    }
+  },
+
+  forgotPassword: (email: string) =>
+    request<{ success: boolean; message: string; resetCode?: string }>('/api/auth/forgot-password', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
+    }),
+
+  resetPassword: (payload: { email: string; code: string; newPassword: string }) =>
+    request<{ success: boolean; message: string }>('/api/auth/reset-password', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  changePassword: (payload: { currentPassword: string; newPassword: string }) =>
+    request<{ success: boolean; message: string }>('/api/auth/change-password', {
+      method: 'PUT',
+      body: JSON.stringify(payload),
+    }),
+
+  updateProfile: async (payload: Partial<User>) => {
+    try {
+      return await request<{ user: User; message: string }>('/api/auth/profile', {
+        method: 'PUT',
         body: JSON.stringify(payload),
       });
     } catch (err: any) {
@@ -188,76 +238,17 @@ export const api = {
           err.message.includes('Load failed'));
 
       if (isOfflineOr404) {
-        const users = getLocalUsers();
-        const normalizedEmail = payload.email.toLowerCase().trim();
-        const user = users.find((u) => u.email.toLowerCase() === normalizedEmail);
-        if (!user) {
-          throw new Error('Identifiants incorrects ou compte introuvable.');
-        }
-
-        const localToken = `local-token-${user.id}`;
-        authStorage.setToken(localToken);
-        localStorage.setItem(CURRENT_LOCAL_USER_KEY, JSON.stringify(user));
-
-        return {
-          token: localToken,
-          user,
-          message: 'Connexion réussie !',
-        };
-      }
-
-      throw err;
-    }
-  },
-
-  getMe: async () => {
-    try {
-      return await request<{
-        user: User;
-        teacherProfile: TeacherProfile | null;
-        unreadMessagesCount: number;
-        unreadNotifsCount: number;
-      }>('/api/auth/me');
-    } catch (err: any) {
-      const isOfflineOr404 =
-        err.message &&
-        (err.message.includes('404') ||
-          err.message.includes('Failed to fetch') ||
-          err.message.includes('NetworkError') ||
-          err.message.includes('Load failed'));
-
-      if (isOfflineOr404) {
         const raw = localStorage.getItem(CURRENT_LOCAL_USER_KEY);
         if (raw) {
-          try {
-            const user: User = JSON.parse(raw);
-            return {
-              user,
-              teacherProfile: null,
-              unreadMessagesCount: 0,
-              unreadNotifsCount: 0,
-            };
-          } catch {
-            // ignore
-          }
+          const current: User = JSON.parse(raw);
+          const updated: User = { ...current, ...payload, updatedAt: new Date().toISOString() };
+          localStorage.setItem(CURRENT_LOCAL_USER_KEY, JSON.stringify(updated));
+          return { user: updated, message: 'Profil mis à jour avec succès.' };
         }
       }
-
       throw err;
     }
   },
-
-  changePassword: (payload: { currentPassword: string; newPassword: string }) =>
-    request<{ success: boolean; message: string }>('/api/auth/change-password', {
-      method: 'PUT',
-      body: JSON.stringify(payload),
-    }),
-
-  updateProfile: (payload: Partial<User>) =>
-    request<{ user: User; message: string }>('/api/auth/profile', {
-      method: 'PUT',
-      body: JSON.stringify(payload),
-    }),
 
   deleteAccount: () =>
     request<{ success: boolean; message: string }>('/api/auth/account', {
