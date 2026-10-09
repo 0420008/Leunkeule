@@ -164,11 +164,19 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         setInvoiceToken(res.token);
         setStep('waiting');
         setVerificationStatus('pending');
-        setStatusMessage(res.message || 'Facture PayDunya créée. Redirection...');
+        setStatusMessage(res.message || 'Facture PayDunya créée avec succès.');
 
-        // Redirection directe vers la page de paiement PayDunya servie par le serveur
+        // Ouvrir la page officielle de paiement PayDunya dans un nouvel onglet
         if (res.redirectUrl) {
-          window.location.href = res.redirectUrl;
+          try {
+            const opened = window.open(res.redirectUrl, '_blank');
+            if (!opened) {
+              // Si le navigateur bloque l'ouverture automatique, l'utilisateur a le bouton direct ci-dessous
+              console.warn('Ouverture automatique bloquée par le navigateur, utilisez le bouton.');
+            }
+          } catch (e) {
+            console.warn('Erreur ouverture lien PayDunya:', e);
+          }
         }
       } else {
         setError(res.message || 'Impossible d’initialiser le paiement avec PayDunya.');
