@@ -155,18 +155,28 @@ export class PayDunyaService {
       const data = await res.json();
 
       if (data.response_code === '00' && data.token) {
-        // En mode test sandbox, l'URL de redirection est sous sandbox-checkout
-        const checkoutUrl = data.url || (
-          isTestMode
-            ? `https://app.paydunya.com/sandbox-checkout/invoice/${data.token}`
-            : `https://app.paydunya.com/checkout/invoice/${data.token}`
-        );
+        // En mode test sandbox ou live, l'URL officielle de paiement PayDunya est fournie dans response_text
+        // Exemple officiel : https://paydunya.com/sandbox-checkout/invoice/test_xxxx
+        const rawUrl =
+          (typeof data.response_text === 'string' && data.response_text.startsWith('http')
+            ? data.response_text.trim()
+            : null) ||
+          (typeof data.url === 'string' && data.url.startsWith('http')
+            ? data.url.trim()
+            : null) ||
+          (isTestMode
+            ? `https://paydunya.com/sandbox-checkout/invoice/${data.token}`
+            : `https://paydunya.com/checkout/invoice/${data.token}`);
+
+        // S'assurer que le domaine n'est JAMAIS app.paydunya.com pour le checkout (ce qui provoque une erreur 404)
+        const checkoutUrl = rawUrl.replace('https://app.paydunya.com/sandbox-checkout/', 'https://paydunya.com/sandbox-checkout/')
+                                  .replace('https://app.paydunya.com/checkout/', 'https://paydunya.com/checkout/');
 
         return {
           success: true,
           token: data.token,
           url: checkoutUrl,
-          message: data.response_text || 'Facture PayDunya créée avec succès',
+          message: data.description || 'Facture PayDunya créée avec succès',
           isTestMode,
           keysConfigured: true,
           raw: data,
