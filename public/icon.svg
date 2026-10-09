@@ -11,7 +11,6 @@
   </defs>
   
   <!-- Background -->
-<image href="logo.png" width="512"rect width="512" height="512" rx="112" fill=
 
 <!-- Inner subtle border -->
 <rect x="16" y="16" width="480" height="480"
