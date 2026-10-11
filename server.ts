@@ -2433,7 +2433,7 @@ function unlockUserFeatures(userId: string, planType: PaymentPlanType, txRef: st
 }
 
 // POST /api/payments/initiate (Création de facture PayDunya)
-app.post('/api/payments/initiate', authenticate(false), async (req: AuthRequest, res: Response) => {
+app.post('/api/payments/initiate', authenticate(true), async (req: AuthRequest, res: Response) => {
   try {
     const rawDb = db.getRaw();
     let user = req.user;
@@ -2521,21 +2521,20 @@ app.post('/api/payments/initiate', authenticate(false), async (req: AuthRequest,
     rawDb.payments.unshift(transaction);
     db.persist();
 
-    const serverCheckoutUrl = `${baseUrl}/paydunya/checkout/${encodeURIComponent(transaction.paydunyaToken || transaction.id)}`;
-    const finalRedirectUrl = payDunyaRes.url || serverCheckoutUrl;
+    const finalRedirectUrl = (payDunyaRes.url && payDunyaRes.url.startsWith('http')) ? payDunyaRes.url : '';
 
     return res.status(201).json({
       success: true,
       transaction,
       redirectUrl: finalRedirectUrl,
-      paydunyaExternalUrl: payDunyaRes.url,
+      paydunyaExternalUrl: payDunyaRes.url || null,
       token: payDunyaRes.token,
       paymentProvider: 'paydunya',
       amount,
       currency: 'FCFA',
       isTestMode: payDunyaRes.isTestMode,
       keysConfigured: payDunyaRes.keysConfigured,
-      message: 'Redirection vers la page de paiement PayDunya...',
+      message: finalRedirectUrl ? 'Redirection vers la page officielle PayDunya...' : 'Facture PayDunya initialisée.',
     });
   } catch (err: any) {
     console.error('PayDunya initiation error:', err);
@@ -2544,16 +2543,28 @@ app.post('/api/payments/initiate', authenticate(false), async (req: AuthRequest,
 });
 
 // POST /api/payments/verify (Vérification auprès de PayDunya)
-app.post('/api/payments/verify', authenticate(false), async (req: AuthRequest, res: Response) => {
+app.post('/api/payments/verify', authenticate(true), async (req: AuthRequest, res: Response) => {
   try {
-    const user = req.user!;
+    const rawDb = db.getRaw();
+    let user = req.user;
+    if (!user) {
+      user = rawDb.users[0] || ({
+        id: `user-${Date.now()}`,
+        email: 'client@leunkeule.sn',
+        firstName: 'Client',
+        lastName: 'Leunkeulé',
+        role: 'both',
+        city: 'Dakar',
+        isTeacher: true,
+        isLearner: true,
+      } as User);
+    }
     const { transactionId, token } = req.body;
 
     if (!transactionId && !token) {
       return res.status(400).json({ error: 'Identifiant de transaction ou token PayDunya manquant.' });
     }
 
-    const rawDb = db.getRaw();
     const txIndex = (rawDb.payments || []).findIndex(
       (p) =>
         (p.id === transactionId ||
@@ -2578,6 +2589,27 @@ app.post('/api/payments/verify', authenticate(false), async (req: AuthRequest, r
         transaction: tx,
         user: u ? sanitizeUser(u) : sanitizeUser(user),
         message: 'Paiement déjà validé. Vos fonctionnalités sont débloquées !',
+      });
+    }
+
+    // Simulation instantanée en mode test / bac à sable si demandé par le bouton
+    if (req.body.simulate && (tx.metadata?.isTestMode || payDunyaService.getMode() === 'test')) {
+      tx.status = 'completed';
+      tx.statusMessage = 'Paiement test validé avec succès (Bac à sable)';
+      tx.paidAt = now;
+      tx.verifiedAt = now;
+      tx.updatedAt = now;
+      db.persist();
+
+      unlockUserFeatures(tx.userId, tx.planType, tx.transactionRef);
+
+      const updatedUser = rawDb.users.find((u) => u.id === tx.userId);
+      return res.json({
+        success: true,
+        status: 'completed',
+        transaction: tx,
+        user: updatedUser ? sanitizeUser(updatedUser) : sanitizeUser(user),
+        message: 'Paiement test validé avec succès ! Vos fonctionnalités sont débloquées.',
       });
     }
 
