@@ -59,10 +59,11 @@ export interface PayDunyaConfirmResponse {
 export class PayDunyaService {
   private get config(): PayDunyaConfig {
     return {
-      masterKey: process.env.PAYDUNYA_MASTER_KEY || '',
-      privateKey: process.env.PAYDUNYA_PRIVATE_KEY || '',
-      publicKey: process.env.PAYDUNYA_PUBLIC_KEY || '',
-      token: process.env.PAYDUNYA_TOKEN || '',
+      # Environment variables for Leunkeulé
+      masterKey: process.env.PAYDUNYA_MASTER_KEY || 'iwKUfDff-om58-QwAh-vPSW-YTZ4NghR25KP',
+      privateKey: process.env.PAYDUNYA_PRIVATE_KEY || 'test_private_7dSMGIhiMEQGLsi8LB0Ntr3HHIZ',
+      publicKey: process.env.PAYDUNYA_PUBLIC_KEY || 'test_public_RM090vdB4nBU18iiumqPUq1QvSd',
+      token: process.env.PAYDUNYA_TOKEN || 'hS5mdbe1YDtcIJg7aG8Q',
       mode: (process.env.PAYDUNYA_MODE?.toLowerCase() === 'live' ? 'live' : 'test'),
     };
   }
