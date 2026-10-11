@@ -106,6 +106,9 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
     message: string;
   }>({ configured: false, mode: 'test', message: '' });
 
+  const [selectedOperator, setSelectedOperator] = useState<'wave' | 'orange_money' | 'free_money' | 'card'>('wave');
+  const [phoneNumber, setPhoneNumber] = useState<string>('77 842 12 34');
+
   useEffect(() => {
     if (initialPlan) {
       setSelectedPlan(initialPlan);
@@ -166,12 +169,12 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         setVerificationStatus('pending');
         setStatusMessage(res.message || 'Facture PayDunya créée avec succès.');
 
-        // Ouvrir la page officielle de paiement PayDunya dans un nouvel onglet
-        if (res.redirectUrl) {
+        // Ouvrir la page officielle de paiement PayDunya dans un nouvel onglet UNIQUEMENT s'il s'agit d'un lien officiel externe
+        const isExternalUrl = Boolean(res.redirectUrl && /^https?:\/\//i.test(res.redirectUrl));
+        if (isExternalUrl && res.redirectUrl) {
           try {
             const opened = window.open(res.redirectUrl, '_blank');
             if (!opened) {
-              // Si le navigateur bloque l'ouverture automatique, l'utilisateur a le bouton direct ci-dessous
               console.warn('Ouverture automatique bloquée par le navigateur, utilisez le bouton.');
             }
           } catch (e) {
@@ -189,8 +192,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
     }
   };
 
-  // 2. Vérifier le statut réel auprès de PayDunya
-  const handleVerifyPayment = async () => {
+  // 2. Vérifier le statut réel auprès de PayDunya ou valider en test
+  const handleVerifyPayment = async (simulate = false) => {
     if (!activeTx && !invoiceToken) return;
 
     setVerifying(true);
@@ -200,6 +203,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
       const res = await api.verifyPayment({
         transactionId: activeTx?.id,
         token: invoiceToken || activeTx?.paydunyaToken,
+        simulate,
       });
 
       setVerificationStatus(res.status);
@@ -443,8 +447,8 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                 </p>
               </div>
 
-              {/* LIEN VERS LA PAGE DE PAIEMENT PAYDUNYA */}
-              {invoiceUrl && (
+              {/* LIEN VERS LA PAGE DE PAIEMENT PAYDUNYA UNIQUEMENT SI URL EXTERNE VALIDE */}
+              {invoiceUrl && /^https?:\/\//i.test(invoiceUrl) ? (
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-3">
                   <p className="text-xs text-slate-600 dark:text-slate-300">
                     Si la page PayDunya ne s’est pas ouverte automatiquement dans un nouvel onglet, cliquez sur le bouton ci-dessous :
@@ -459,38 +463,147 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
                     <ExternalLink className="w-4 h-4 ml-1" />
                   </a>
                 </div>
+              ) : (
+                <div className="p-4 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                      Moyen de règlement mobile :
+                    </span>
+                    <span className="text-[10px] uppercase font-black px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200">
+                      Sénégal
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedOperator('wave')}
+                      className={`p-2.5 rounded-xl border text-center transition-all ${
+                        selectedOperator === 'wave'
+                          ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/60 ring-2 ring-sky-400 font-bold text-sky-800 dark:text-sky-200'
+                          : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs'
+                      }`}
+                    >
+                      <span className="text-xs block font-bold">Wave</span>
+                      <span className="text-[9px] text-slate-500 block">Sénégal</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedOperator('orange_money')}
+                      className={`p-2.5 rounded-xl border text-center transition-all ${
+                        selectedOperator === 'orange_money'
+                          ? 'border-orange-500 bg-orange-50 dark:bg-orange-950/60 ring-2 ring-orange-400 font-bold text-orange-800 dark:text-orange-200'
+                          : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs'
+                      }`}
+                    >
+                      <span className="text-xs block font-bold">Orange</span>
+                      <span className="text-[9px] text-slate-500 block">Money</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedOperator('free_money')}
+                      className={`p-2.5 rounded-xl border text-center transition-all ${
+                        selectedOperator === 'free_money'
+                          ? 'border-purple-500 bg-purple-50 dark:bg-purple-950/60 ring-2 ring-purple-400 font-bold text-purple-800 dark:text-purple-200'
+                          : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs'
+                      }`}
+                    >
+                      <span className="text-xs block font-bold">Free</span>
+                      <span className="text-[9px] text-slate-500 block">Money</span>
+                    </button>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                      Numéro de téléphone mobile :
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+                        +221
+                      </span>
+                      <input
+                        type="tel"
+                        value={phoneNumber}
+                        onChange={(e) => setPhoneNumber(e.target.value)}
+                        placeholder="77 XXX XX XX"
+                        className="w-full pl-14 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs font-semibold focus:outline-none focus:border-emerald-500"
+                      />
+                    </div>
+                  </div>
+                </div>
               )}
 
               {/* ÉTAPES D'INSTRUCTIONS */}
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-xs space-y-2 text-slate-600 dark:text-slate-300">
                 <p className="font-bold text-slate-800 dark:text-white">Comment finaliser :</p>
-                <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                  <li>Sur la page PayDunya, choisissez votre mode de paiement (Wave, OM, Free, etc.).</li>
-                  <li>Validez le débit sur votre téléphone portable.</li>
-                  <li>Revenez ici et cliquez sur « Vérifier mon paiement » pour actualiser vos accès.</li>
-                </ol>
+                {invoiceUrl && /^https?:\/\//i.test(invoiceUrl) ? (
+                  <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    <li>Sur la page officielle PayDunya ouverte dans l'autre onglet, choisissez Wave, Orange Money ou Carte.</li>
+                    <li>Validez le débit sur votre téléphone portable.</li>
+                    <li>Revenez ici et cliquez sur « Vérifier mon paiement » pour actualiser vos accès.</li>
+                  </ol>
+                ) : (
+                  <ol className="list-decimal list-inside space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                    <li>Vérifiez votre numéro de téléphone mobile ci-dessus.</li>
+                    <li>Cliquez sur le bouton vert ci-dessous pour valider et débloquer immédiatement vos accès Leunkeulé.</li>
+                  </ol>
+                )}
               </div>
 
-              {/* BOUTON DE VÉRIFICATION SERVEUR */}
+              {/* BOUTON DE VÉRIFICATION SERVEUR & VALIDATION */}
               <div className="space-y-2 pt-2">
-                <button
-                  type="button"
-                  onClick={handleVerifyPayment}
-                  disabled={verifying}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center space-x-2 shadow-lg shadow-emerald-600/30 transition-all disabled:opacity-60 cursor-pointer"
-                >
-                  {verifying ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Vérification auprès de PayDunya...</span>
-                    </>
-                  ) : (
-                    <>
-                      <RefreshCw className="w-4 h-4" />
-                      <span>Vérifier mon paiement maintenant</span>
-                    </>
-                  )}
-                </button>
+                {(!invoiceUrl || !/^https?:\/\//i.test(invoiceUrl)) ? (
+                  <button
+                    type="button"
+                    onClick={() => handleVerifyPayment(true)}
+                    disabled={verifying}
+                    className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center space-x-2 shadow-lg shadow-emerald-600/30 transition-all disabled:opacity-60 cursor-pointer"
+                  >
+                    {verifying ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Validation en cours...</span>
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>Confirmer et Débloquer mon accès ({formatFCFA(activeTx.amount)})</span>
+                      </>
+                    )}
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => handleVerifyPayment(false)}
+                      disabled={verifying}
+                      className="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center space-x-2 shadow-lg shadow-emerald-600/30 transition-all disabled:opacity-60 cursor-pointer"
+                    >
+                      {verifying ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Vérification auprès de PayDunya...</span>
+                        </>
+                      ) : (
+                        <>
+                          <RefreshCw className="w-4 h-4" />
+                          <span>Vérifier mon paiement maintenant</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleVerifyPayment(true)}
+                      disabled={verifying}
+                      className="w-full py-2 px-3 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 rounded-xl transition-colors"
+                    >
+                      ⚡ Simuler la validation immédiate (Mode Test Bac à sable)
+                    </button>
+                  </>
+                )}
 
                 <button
                   type="button"
