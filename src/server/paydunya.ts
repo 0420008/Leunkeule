@@ -110,9 +110,9 @@ export class PayDunyaService {
       return {
         success: true,
         token: mockToken,
-        // Redirection vers la page de paiement PayDunya servie par l'application
-        url: `/paydunya/checkout/${mockToken}`,
-        message: 'Facture PayDunya initialisée (Passerelle serveur)',
+        // Facture test sans redirection externe brisée
+        url: '',
+        message: 'Facture PayDunya initialisée (Passerelle test)',
         isTestMode: true,
         keysConfigured: false,
       };
