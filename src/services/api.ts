@@ -653,14 +653,14 @@ export const api = {
       return {
         success: true,
         transaction,
-        redirectUrl: `/paydunya/checkout/${token}`,
+        redirectUrl: '',
         token,
         paymentProvider: 'paydunya',
         amount,
         currency: 'FCFA',
         isTestMode: true,
         keysConfigured: false,
-        message: 'Redirection vers la passerelle PayDunya...',
+        message: 'Facture PayDunya prête. Vous pouvez valider votre paiement ci-dessous.',
       };
     }
   },
@@ -668,6 +668,7 @@ export const api = {
   verifyPayment: async (payload: {
     transactionId?: string;
     token?: string;
+    simulate?: boolean;
   }) => {
     try {
       return await request<{
@@ -700,20 +701,20 @@ export const api = {
         transaction: {
           id: payload.transactionId || `tx-${Date.now()}`,
           userId: currentUser?.id || 'guest',
-          userType: 'teacher',
+          userType: (currentUser?.isLearner ? 'learner' : 'teacher') as 'teacher' | 'learner',
           userEmail: currentUser?.email || '',
           userName: currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : '',
-          planType: 'teacher_pass',
+          planType: 'teacher_pass' as PaymentPlanType,
           planTitle: 'Accès enseignant — 800 FCFA',
           amount: 800,
           currency: 'FCFA',
           paymentProvider: 'paydunya',
           transactionRef: `LK-PD-${Date.now().toString(36).toUpperCase()}`,
-          status: 'completed',
+          status: 'completed' as PaymentStatus,
           statusMessage: 'Paiement PayDunya validé',
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
-        },
+        } as PaymentTransaction,
         user: currentUser || undefined,
         message: 'Paiement confirmé avec succès ! Vos accès sont débloqués.',
       };
