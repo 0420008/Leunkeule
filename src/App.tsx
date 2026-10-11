@@ -42,9 +42,16 @@ function MainLayout() {
   const [currentPage, setCurrentPage] = useState<string>('home');
   const [pageParams, setPageParams] = useState<any>({});
 
-  // Détection du retour de la passerelle PayDunya via query params
+  // Détection du retour de la passerelle PayDunya via query params ou chemin checkout
   useEffect(() => {
     try {
+      const pathname = window.location.pathname;
+      if (pathname.includes('/paydunya/checkout')) {
+        window.history.replaceState({}, document.title, '/');
+        openPaymentModal(user?.isTeacher ? 'teacher_pass' : 'learner_pass');
+        return;
+      }
+
       const search = window.location.search;
       if (search) {
         const params = new URLSearchParams(search);
@@ -145,7 +152,7 @@ function MainLayout() {
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-emerald-500 selection:text-white transition-colors duration-200">
-     {/* HEADER */}
+      {/* HEADER */}
       <Header
         currentPage={currentPage}
         onNavigate={navigateTo}
